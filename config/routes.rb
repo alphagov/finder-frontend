@@ -2,7 +2,6 @@ Rails.application.routes.draw do
   mount GovukPublishingComponents::Engine, at: "/component-guide"
 
   checks = [
-    GovukHealthcheck::EmergencyBannerRedis,
     ENV["PLEK_HOSTNAME_PREFIX"] == "draft-" ? nil : GovukHealthcheck::RailsCache,
     ENV["PLEK_HOSTNAME_PREFIX"] == "draft-" ? nil : Healthcheck::RegistriesCacheCheck,
   ].compact
