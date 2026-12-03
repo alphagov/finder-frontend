@@ -3,6 +3,8 @@ class FindersController < ApplicationController
 
   include AbTest::SearchFreshnessBoostAbTestable
 
+  rescue_from GdsApi::HTTPClientError, with: :handle_client_exception
+
   def show
     set_expiry(content_item)
     set_search_freshness_boost_ab_test_requested_variant if content_item.all_content_finder?
@@ -75,6 +77,14 @@ private
   attr_reader :search_query
 
   helper_method :facet_tags, :i_am_a_topic_page_finder, :result_set_presenter, :content_item, :signup_links, :filter_params, :facets, :filters_presenter
+
+  def handle_client_exception(exception)
+    respond_to do |format|
+      format.json { render json: { error: exception.message }, status: exception.code }
+      format.html { render plain: exception.message, status: exception.code }
+      format.any  { head exception.code }
+    end
+  end
 
   def validate_finder_params!
     # NOTE: The 'q' parameter is normalized to 'keywords' earlier (via ParamsCleaner),
