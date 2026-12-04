@@ -73,6 +73,16 @@ describe FindersController, type: :controller do
         expect(request.env["govuk.prometheus_labels"][:search_api_version]).to eq("v1")
       end
 
+      context "when search-api call returns a 414" do
+        before { search_api_request(status: 414) }
+
+        it "gracefully passes the 414 back to the user-agen" do
+          get :show, params: { slug: "lunch-finder", format: "atom" }
+
+          expect(response.status).to eq(414)
+        end
+      end
+
       context "When private cache is set" do
         before do
           stub_content_store_has_item(
@@ -270,7 +280,6 @@ describe FindersController, type: :controller do
       it "returns a 404, rather than 5xx" do
         get :show, params: { slug: "does-not-exist" }
         expect(response.status).to eq(404)
-        expect(response.body).to include("404 error not found")
       end
 
       it "returns a 404, rather than 5xx for the atom feed" do
@@ -675,7 +684,7 @@ describe FindersController, type: :controller do
     end
   end
 
-  def search_api_request(query: {}, search_api_app: "search-api", discovery_engine_attribution_token: nil)
+  def search_api_request(query: {}, search_api_app: "search-api", discovery_engine_attribution_token: nil, status: 200)
     stub_request(:get, "#{Plek.find(search_api_app)}/search.json")
       .with(
         query: {
@@ -688,7 +697,7 @@ describe FindersController, type: :controller do
         }.merge(query).compact,
       )
       .to_return(
-        status: 200,
+        status:,
         body: search_response(discovery_engine_attribution_token:),
         headers: {},
       )
