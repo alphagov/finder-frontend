@@ -80,9 +80,9 @@ private
 
   def handle_client_exception(exception)
     respond_to do |format|
-      format.json { render json: { error: exception.message }, status: exception.code }
       format.html { render plain: exception.message, status: exception.code }
-      format.any  { head exception.code }
+      format.json { render json: { error: exception.message }, status: exception.code }
+      format.atom { head exception.code }
     end
   end
 
