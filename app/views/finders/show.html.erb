@@ -80,12 +80,13 @@
               <%= render "govuk_publishing_components/components/subscription_links", signup_links %>
             </div>
           </div>
+
+          <div class="govuk-caption-l live-search-loading-message" id="js-loading-message"></div>
+
           <div id="js-facet-tag-wrapper" class="facet-tags__container" aria-live="assertive">
             <%= render "facet_tags", facet_tags.present %>
           </div>
         </div>
-
-        <div class="govuk-caption-l live-search-loading-message" id="js-loading-message"></div>
 
         <div id="js-sort-options" data-ga4-change-category="update-sort select">
           <%= render "sort_options", @sort_presenter.to_hash %>
