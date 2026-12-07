@@ -171,6 +171,18 @@ describe('liveSearch', function () {
     expect(liveSearch.showErrorIndicator).toHaveBeenCalled()
   })
 
+  it('should show error indicator when 414 error loading new results', function () {
+    liveSearch.state = { not: 'cached' }
+    spyOn(liveSearch, 'displayResults')
+    spyOn(liveSearch, 'showErrorIndicator414')
+    liveSearch.updateResults()
+
+    jasmine.Ajax.requests.mostRecent().respondWith({
+      status: 414
+    })
+    expect(liveSearch.showErrorIndicator414).toHaveBeenCalled()
+  })
+
   it('should return cache items for current state', function () {
     liveSearch.state = { not: 'cached' }
     expect(liveSearch.cache('some-slug')).toBe(undefined)

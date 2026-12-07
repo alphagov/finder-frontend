@@ -360,6 +360,8 @@
           liveSearch.ga4TrackFormChange(formChangeEvent) // must be before displayResults changes the DOM, otherwise will break formChangeEvent.target.closest
           liveSearch.displayResults(response, searchState)
           liveSearch.reinitialiseGa4Tracking()
+        } else if (xhr.status === 414) {
+          liveSearch.showErrorIndicator414()
         } else {
           liveSearch.showErrorIndicator()
         }
@@ -406,6 +408,10 @@
 
   LiveSearch.prototype.showErrorIndicator = function showErrorIndicator () {
     this.$loadingBlock.textContent = 'Error. Please try modifying your search and trying again.'
+  }
+
+  LiveSearch.prototype.showErrorIndicator414 = function showErrorIndicator414 () {
+    this.$loadingBlock.textContent = 'Error. Too many options selected. Please try modifying your search and trying again.'
   }
 
   LiveSearch.prototype.updateElement = function updateElement (element, content) {
