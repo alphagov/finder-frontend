@@ -1481,7 +1481,7 @@ __metadata:
   resolution: "finder-frontend@workspace:."
   dependencies:
     jasmine-browser-runner: "npm:^5.0.0"
-    jasmine-core: "npm:^7.0.2"
+    jasmine-core: "npm:^7.1.0"
     standard: "npm:^17.1.2"
     stylelint: "npm:^17.16.0"
     stylelint-config-gds: "npm:^3.0.0"
@@ -2322,10 +2322,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jasmine-core@npm:^7.0.2":
-  version: 7.0.2
-  resolution: "jasmine-core@npm:7.0.2"
-  checksum: 10c0/335304a185284bb7cac23810e5f4547211b6b00c783ea1fad02e24bb0ef4a3b8f87d46a72c6650cbaed647bcf325b22a5a0322afc17602565450dc3bd8f24cda
+"jasmine-core@npm:^7.1.0":
+  version: 7.1.0
+  resolution: "jasmine-core@npm:7.1.0"
+  checksum: 10c0/72a2231d0cdbd462e2b5bb83ce82e3e1008259fc1e655ac1ae3db4ea8787c60fdfd80674d43010fd12a472a230382ac3e775c2588d583a1209e5a2f5dbef6c61
   languageName: node
   linkType: hard
 
