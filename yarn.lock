@@ -206,6 +206,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@isaacs/nonrecursive-glob-match@npm:^1.1.11":
+  version: 1.1.11
+  resolution: "@isaacs/nonrecursive-glob-match@npm:1.1.11"
+  checksum: 10c0/8cd13bb1dc8c2e63bc17fa04e61b35ebe87730ebf33242e92db7967df9b5b569d5256c176045da6f89bd368fa6b65af07d3b81bf1907f23ca250280037504277
+  languageName: node
+  linkType: hard
+
 "@jasminejs/reporters@npm:^1.1.0":
   version: 1.1.0
   resolution: "@jasminejs/reporters@npm:1.1.0"
@@ -529,12 +536,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"brace-expansion@npm:^5.0.8":
-  version: 5.0.9
-  resolution: "brace-expansion@npm:5.0.9"
+"brace-expansion@npm:^5.1.6":
+  version: 5.1.6
+  resolution: "brace-expansion@npm:5.1.6"
   dependencies:
     balanced-match: "npm:^4.0.2"
-  checksum: 10c0/3dea38884a1c3c8b1c9c44a7402a0c76fca460f70cffb3127242b0b4cbf4472019e022ade021eec44838ff19f1dac2625dfd11dd459d7e1e055b0698a8d52fec
+  checksum: 10c0/853d067337ae8a971ef55c0883d7145b3eba1582fb673de8933ba6215868dfb1ba299081549a98e4d80a84efdb81bc5dfd4d6657c26892ffc59f3da8d6969314
   languageName: node
   linkType: hard
 
@@ -1471,7 +1478,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "finder-frontend@workspace:."
   dependencies:
-    jasmine-browser-runner: "npm:^5.0.0"
+    jasmine-browser-runner: "npm:^5.1.0"
     jasmine-core: "npm:^7.1.0"
     standard: "npm:^17.1.2"
     stylelint: "npm:^17.16.0"
@@ -1650,14 +1657,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"glob@npm:^10.2.2 || ^11.0.3 || ^12.0.0 || ^13.0.0":
-  version: 13.0.6
-  resolution: "glob@npm:13.0.6"
+"glob@npm:^10.2.2 || ^11.0.3 || ^12.0.0 || ^13.0.0 || ^14.0.0":
+  version: 14.0.9
+  resolution: "glob@npm:14.0.9"
   dependencies:
-    minimatch: "npm:^10.2.2"
+    minimatch: "npm:^11.0.8"
     minipass: "npm:^7.1.3"
-    path-scurry: "npm:^2.0.2"
-  checksum: 10c0/269c236f11a9b50357fe7a8c6aadac667e01deb5242b19c84975628f05f4438d8ee1354bb62c5d6c10f37fd59911b54d7799730633a2786660d8c69f1d18120a
+    path-scurry: "npm:^3.0.0"
+  checksum: 10c0/61f17b5cdf8dc26d3e6a5d98a407bf97fcec862fb6c1fb06c3531b348a309431f6c9c1622ce499dee13ecf454e92a06507139f5e14ddad53caadd3ff7c0ed4ac
   languageName: node
   linkType: hard
 
@@ -2296,20 +2303,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jasmine-browser-runner@npm:^5.0.0":
-  version: 5.0.0
-  resolution: "jasmine-browser-runner@npm:5.0.0"
+"jasmine-browser-runner@npm:^5.1.0":
+  version: 5.1.0
+  resolution: "jasmine-browser-runner@npm:5.1.0"
   dependencies:
     "@jasminejs/reporters": "npm:^1.1.0"
     ejs: "npm:^6.0.1"
-    glob: "npm:^10.2.2 || ^11.0.3 || ^12.0.0 || ^13.0.0"
+    glob: "npm:^10.2.2 || ^11.0.3 || ^12.0.0 || ^13.0.0 || ^14.0.0"
     selenium-webdriver: "npm:^4.12.0"
     serve-static: "npm:^2.2.0"
   peerDependencies:
     jasmine-core: ^7.0.0
   bin:
     jasmine-browser-runner: bin/jasmine-browser-runner
-  checksum: 10c0/d8263d8dda12130294af0594ba48b0b3e3dc78b6a1c9bddc17d0bcee6082e9d9138462a0046a938599b6fab9de0ef74de75398698999ab93102338e142866c6b
+  checksum: 10c0/292c36dda363dd28e71f9a7bb6871d782cdf1da325847f5bf06124c88ea9bc67a88a519a9437719250206aaeaf19c4c7f2b12248d7f7fdd47b2cf819b7489a3d
   languageName: node
   linkType: hard
 
@@ -2598,12 +2605,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:^10.2.2":
-  version: 10.2.6
-  resolution: "minimatch@npm:10.2.6"
+"minimatch@npm:^11.0.8":
+  version: 11.0.23
+  resolution: "minimatch@npm:11.0.23"
   dependencies:
-    brace-expansion: "npm:^5.0.8"
-  checksum: 10c0/4559a836243b98bd4d17ea9f7edae698717c76399eea7be374f3737f33164e4907f19e9726891ddeb122f750a5a7fa80d2ac43e851d6e5984dc4ff42ec127d3a
+    "@isaacs/nonrecursive-glob-match": "npm:^1.1.11"
+    brace-expansion: "npm:^5.1.6"
+  checksum: 10c0/7d30253e642ee2fd197a00bdb2c426ef3bca427173ce2165ff52087d00937b9734db9b62491bcd058c2257c82cb7bc93dd808d3331fb528c077b6da2bb8d05fa
   languageName: node
   linkType: hard
 
@@ -2928,13 +2936,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"path-scurry@npm:^2.0.2":
-  version: 2.0.2
-  resolution: "path-scurry@npm:2.0.2"
+"path-scurry@npm:^3.0.0":
+  version: 3.0.3
+  resolution: "path-scurry@npm:3.0.3"
   dependencies:
     lru-cache: "npm:^11.0.0"
     minipass: "npm:^7.1.2"
-  checksum: 10c0/b35ad37cf6557a87fd057121ce2be7695380c9138d93e87ae928609da259ea0a170fac6f3ef1eb3ece8a068e8b7f2f3adf5bb2374cf4d4a57fe484954fcc9482
+  checksum: 10c0/e8e932f7cc2406af6111528bead805a986cc01a572af3918f6ab167b467eb544dbd6f7fbdcf47460e6f4e80b4add5fa399ab341c65ca068f030f97ca63bc0ed0
   languageName: node
   linkType: hard
 

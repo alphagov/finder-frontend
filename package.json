@@ -31,7 +31,7 @@
     "extends": ["stylelint-config-gds/scss-rules.js", "stylelint-config-gds/css-rules.js"]
   },
   "devDependencies": {
-    "jasmine-browser-runner": "^5.0.0",
+    "jasmine-browser-runner": "^5.1.0",
     "jasmine-core": "^7.1.0",
     "standard": "^17.1.2",
     "stylelint": "^17.16.0",
